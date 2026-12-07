@@ -1,0 +1,129 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import { levels, campuses, levelName } from "../data/school";
+import kleparivska from "../assets/campus-kleparivska.jpg";
+import naukova from "../assets/campus-naukova.jpg";
+import zolota from "../assets/campus-zolota.jpg";
+
+const photos: Record<string, { src: ImageMetadata; alt: string }> = {
+  kleparivska: { src: kleparivska, alt: "Будівля кампусу на Клепарівській, 39А" },
+  naukova: { src: naukova, alt: "Вхід до кампусу на Науковій, 7" },
+  zolota: { src: zolota, alt: "Будівля кампусу на Золотій, 8" },
+};
+---
+<section id="rivni" class="section well rivni" data-rec="R-U02,M-R002" aria-labelledby="rivni-h">
+  <div class="container rivni__grid">
+    <div class="rivni__pick">
+      <div class="head">
+        <h2 id="rivni-h">Рівень і кампус для вашої дитини</h2>
+        <p class="lead muted">Оберіть рівень, і побачите, у якому кампусі він є.</p>
+      </div>
+      <fieldset class="levels">
+        <legend class="visually-hidden">Рівень навчання</legend>
+        <input type="radio" name="level" id="lvl-all" value="all" checked />
+        <label for="lvl-all"><span class="levels__name">Усі рівні</span></label>
+        {levels.map((l) => (
+          <>
+            <input type="radio" name="level" id={`lvl-${l.id}`} value={l.id} />
+            <label for={`lvl-${l.id}`}><span class="levels__name">{l.name}</span>{l.age && <span class="levels__age">{l.age}</span>}</label>
+          </>
+        ))}
+        <a class="levels__online" href="#online"><span class="levels__name">Онлайн-школа</span><span class="levels__age">0–10 класів</span></a>
+      </fieldset>
+    </div>
+
+    <ul class="campuses" role="list">
+      {campuses.map((c) => (
+        <li class="campus" data-levels={c.levels.join(" ")}>
+          <div class="campus__photo photo">
+            <Picture src={photos[c.id].src} formats={["webp"]} widths={[320, 480, 640, 800]} sizes="(min-width: 60rem) 280px, (min-width: 40rem) 45vw, 92vw" alt={photos[c.id].alt} loading="lazy" data-rec="R-P02" />
+          </div>
+          <h3 class="campus__name">{c.street}</h3>
+          <ul class="campus__levels" aria-label={`Рівні на ${c.street}`}>
+            {c.levels.map((id) => <li data-level={id}>{levelName(id)}</li>)}
+          </ul>
+          <p class="campus__none">Цього рівня тут немає</p>
+          <div class="campus__act">
+            <a class="btn btn--quiet campus__call" href={`tel:${c.tel}`} aria-label={`Подзвонити в кампус ${c.street}: ${c.phone}`}>{c.phone}</a>
+            <FutureLink class="campus__more">Про кампус</FutureLink>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .rivni__grid { display: grid; gap: var(--space-lg); }
+  .levels { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+  .levels input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .levels label, .levels__online { position: relative; display: inline-flex; align-items: baseline; gap: var(--space-2xs); min-height: 44px; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius); background: var(--color-bg); cursor: pointer; text-decoration: none; color: var(--color-text); transition: border-color var(--dur-micro) var(--ease-out); }
+  .levels__name { font-weight: 600; white-space: nowrap; }
+  .levels__age { color: var(--color-muted); font-size: var(--text-small); white-space: nowrap; }
+  /* Selected level: orange marker grows from the left (concept «Выбор уровня»). */
+  .levels label::after { content: ""; position: absolute; left: var(--space-sm); right: var(--space-sm); bottom: 6px; height: 3px; border-radius: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
+  .levels input:checked + label { border-color: var(--color-text); }
+  .levels input:checked + label::after { transform: scaleX(1); }
+  .levels input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+  @media (hover: hover) { .levels label:hover, .levels__online:hover { border-color: var(--color-muted); } }
+  .levels__online { border-style: dashed; }
+
+  .campuses { list-style: none; display: grid; gap: var(--space-lg); }
+  .campus { display: grid; gap: var(--space-xs); align-content: start; scroll-margin-top: calc(var(--header-h) + var(--space-sm)); }
+  .campuses { scroll-margin-top: calc(var(--header-h) + var(--space-sm)); }
+  .campus__photo { aspect-ratio: 3 / 2; transition: opacity var(--dur-short) var(--ease-out); }
+  .campus__name { margin-top: var(--space-2xs); }
+  .campus__levels { list-style: none; display: grid; gap: var(--space-3xs); align-content: start; }
+  .campus__levels li { position: relative; padding-left: var(--space-md); }
+  .campus__levels li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 14px; height: 2px; background: var(--color-brand-green); }
+  .campus__levels li::after { content: ""; position: absolute; left: 0; top: calc(0.75em - 1px); width: 14px; height: 4px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
+  .campus__none { min-height: 1lh; color: var(--color-accent-deep); font-weight: 600; opacity: 0; visibility: hidden; transition: opacity var(--dur-short) var(--ease-out), visibility var(--dur-short); }
+  .campus__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+  .campus__call { min-width: 160px; font-family: var(--font-display); font-weight: 700; }
+  .campus__more { min-height: 44px; font-size: var(--text-small); }
+
+  /* Filtering without script: :has() reads the checked radio. Unsupported browsers keep every campus visible. */
+  .rivni:has(#lvl-sadochok:checked) .campus:not([data-levels~="sadochok"]) .campus__photo,
+  .rivni:has(#lvl-nulivka:checked) .campus:not([data-levels~="nulivka"]) .campus__photo,
+  .rivni:has(#lvl-pochatkova:checked) .campus:not([data-levels~="pochatkova"]) .campus__photo,
+  .rivni:has(#lvl-serednia:checked) .campus:not([data-levels~="serednia"]) .campus__photo,
+  .rivni:has(#lvl-starsha:checked) .campus:not([data-levels~="starsha"]) .campus__photo { opacity: 0.35; }
+  .rivni:has(#lvl-sadochok:checked) .campus:not([data-levels~="sadochok"]) .campus__none,
+  .rivni:has(#lvl-nulivka:checked) .campus:not([data-levels~="nulivka"]) .campus__none,
+  .rivni:has(#lvl-pochatkova:checked) .campus:not([data-levels~="pochatkova"]) .campus__none,
+  .rivni:has(#lvl-serednia:checked) .campus:not([data-levels~="serednia"]) .campus__none,
+  .rivni:has(#lvl-starsha:checked) .campus:not([data-levels~="starsha"]) .campus__none { opacity: 1; visibility: visible; }
+  .rivni:has(#lvl-sadochok:checked) .campus:not([data-levels~="sadochok"]) .campus__call,
+  .rivni:has(#lvl-nulivka:checked) .campus:not([data-levels~="nulivka"]) .campus__call,
+  .rivni:has(#lvl-pochatkova:checked) .campus:not([data-levels~="pochatkova"]) .campus__call,
+  .rivni:has(#lvl-serednia:checked) .campus:not([data-levels~="serednia"]) .campus__call,
+  .rivni:has(#lvl-starsha:checked) .campus:not([data-levels~="starsha"]) .campus__call { border-color: var(--color-rule); }
+  .rivni:has(#lvl-sadochok:checked) .campus__levels [data-level="sadochok"],
+  .rivni:has(#lvl-nulivka:checked) .campus__levels [data-level="nulivka"],
+  .rivni:has(#lvl-pochatkova:checked) .campus__levels [data-level="pochatkova"],
+  .rivni:has(#lvl-serednia:checked) .campus__levels [data-level="serednia"],
+  .rivni:has(#lvl-starsha:checked) .campus__levels [data-level="starsha"] { font-weight: 600; }
+  .rivni:has(#lvl-sadochok:checked) .campus__levels [data-level="sadochok"]::after,
+  .rivni:has(#lvl-nulivka:checked) .campus__levels [data-level="nulivka"]::after,
+  .rivni:has(#lvl-pochatkova:checked) .campus__levels [data-level="pochatkova"]::after,
+  .rivni:has(#lvl-serednia:checked) .campus__levels [data-level="serednia"]::after,
+  .rivni:has(#lvl-starsha:checked) .campus__levels [data-level="starsha"]::after { transform: scaleX(1); }
+
+  @media (min-width: 40rem) {
+    .campuses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
+  }
+  @media (min-width: 60rem) {
+    .rivni__grid { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap-columns); align-items: start; }
+    .rivni__pick { position: sticky; top: calc(var(--header-h) + var(--space-lg)); }
+    .levels { display: grid; gap: 0; border-top: 1px solid var(--color-rule); }
+    .levels label, .levels__online { display: flex; justify-content: space-between; min-height: 56px; padding: var(--space-sm) 0; border: 0; border-bottom: 1px solid var(--color-rule); border-radius: 0; background: transparent; }
+    .levels label::after { left: 0; right: 0; bottom: -1px; }
+    .levels input:checked + label { border-color: var(--color-rule); }
+    .levels input:focus-visible + label { outline-offset: -2px; }
+    .levels__online { border-bottom-style: dashed; }
+    @media (hover: hover) { .levels label:hover .levels__name, .levels__online:hover .levels__name { color: var(--color-accent-deep); } }
+    .campuses { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0; }
+    .campus { grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-xs); }
+  }
+</style>

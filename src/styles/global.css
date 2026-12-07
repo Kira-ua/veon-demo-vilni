@@ -1,0 +1,76 @@
+/* Base: reset, accessibility, layout helpers + the shared parts of the vilni page. Values only from tokens.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-surface); accent-color: var(--color-accent-deep); }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); font-size: var(--text-body); line-height: var(--lh-body); font-weight: 400; text-rendering: optimizeLegibility; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+img, video, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: var(--track-display); color: inherit; }
+h1 { font-size: var(--text-h1); line-height: var(--lh-display); max-width: 22ch; }
+h2 { font-size: var(--text-h2); line-height: var(--lh-h2); max-width: 24ch; }
+h3 { font-size: var(--text-h3); line-height: 1.2; letter-spacing: -0.01em; }
+p { text-wrap: pretty; margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+figure { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.on-field :focus-visible { outline-color: var(--color-accent); }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+.skip-link { position: absolute; left: var(--space-sm); top: -100px; z-index: var(--z-tooltip); padding: var(--space-xs) var(--space-sm); background: var(--color-text); color: var(--color-bg); border-radius: var(--radius); }
+.skip-link:focus { top: var(--space-sm); }
+.container { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html:has(.menu[open]) { overflow: hidden; }
+[id] { scroll-margin-top: var(--header-h, 0px); }
+
+/* Section rhythm */
+.section { padding-block: var(--section-gap); }
+.band { padding-block: var(--section-gap-band); background: var(--color-field); color: var(--color-field-ink); }
+.well { background: var(--color-surface); }
+.lead { font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+.muted { color: var(--color-muted); }
+.band .muted { color: var(--color-field-muted); }
+.head { display: grid; gap: var(--space-sm); margin-bottom: var(--space-lg); }
+@media (min-width: 60rem) { .head { margin-bottom: var(--space-xl); } }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-height: var(--btn-h); padding: 0 var(--space-md); border: 1px solid transparent; border-radius: var(--radius); font: 600 var(--text-body)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--quiet { background: transparent; color: var(--color-text); border-color: var(--color-muted); }
+.btn--light { background: var(--color-field-ink); color: var(--color-field); }
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--color-accent-hover); }
+  .btn--quiet:hover { background: var(--color-surface); border-color: var(--color-text); }
+  .btn--light:hover { background: var(--color-field-ink-hover); }
+}
+@media (pointer: coarse) { .btn { min-height: 52px; } }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Text link: underline thickens on hover */
+.tlink { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; text-decoration-color: var(--color-accent-deep); transition: text-decoration-color var(--dur-micro) var(--ease-out); }
+.band .tlink { text-decoration-color: var(--color-accent); }
+@media (hover: hover) { .tlink:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; } }
+
+/* FutureLink: a page that comes in the full version */
+.future-link { position: relative; display: inline-flex; align-items: center; gap: var(--space-2xs); cursor: default; color: var(--color-muted); text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.3em; text-decoration-color: var(--color-rule); }
+.band .future-link, .on-field .future-link { color: var(--color-field-muted); text-decoration-color: currentColor; }
+.future-link__note[aria-hidden="true"] { position: absolute; left: 0; bottom: calc(100% + var(--space-2xs)); width: max-content; max-width: 16rem; white-space: normal; padding: var(--space-3xs) var(--space-2xs); font: 400 var(--text-small)/1.3 var(--font-body); background: var(--color-text); color: var(--color-bg); border-radius: var(--radius-photo); opacity: 0; transform: translateY(4px); pointer-events: none; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); transition-delay: 0ms; z-index: var(--z-tooltip); text-decoration: none; }
+@media (hover: hover) { .future-link:hover .future-link__note { opacity: 1; transform: none; transition-delay: 800ms; } }
+.future-link:focus-visible .future-link__note, .future-link.is-tapped .future-link__note { opacity: 1; transform: none; transition: none; }
+
+/* Photos: natural colour, near-square corners, no overlays */
+.photo { overflow: hidden; border-radius: var(--radius-photo); background: var(--color-surface); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Reveal hook (src/scripts/reveal.ts): hidden only when script runs. One reveal per page (vstup steps). */
+[data-reveal] { transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); transition-delay: var(--reveal-delay, 0ms); }
+.js [data-reveal]:not(.is-visible) { opacity: 0; transform: translateY(16px); }
+@media (max-width: 39.99rem) { .js [data-reveal]:not(.is-visible) { transform: translateY(8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
+  .js [data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+}

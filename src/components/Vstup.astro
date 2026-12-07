@@ -1,0 +1,88 @@
+---
+import FutureLink from "./FutureLink.astro";
+// B-F007, B-F010, B-F012, company.products_services[0], [2]. Сума харчування — рішення клієнта (R-U05), тут лише «окремо».
+const included = ["освітні послуги", "школа повного дня", "щоденна англійська", "спортивні та мистецькі уроки", "щомісячна мандрівка"];
+const steps = [
+  { title: "Дзвінок у кампус", text: "Оберіть кампус за рівнем дитини і зателефонуйте." },
+  { title: "Знайомство", text: "Знайомство зі школою перед пробними заняттями." },
+  { title: "Пробні 1–2 тижні", text: "Дитина ходить на заняття ще до підписання договору." },
+  { title: "Договір", text: "Підписуєте договір після пробних занять." },
+];
+---
+<section id="vstup" class="section vstup" data-rec="R-U04,M-R002" aria-labelledby="vstup-h">
+  <div class="container vstup__grid">
+    <div class="price">
+      <h2 id="vstup-h">Вступ і вартість</h2>
+      <p class="price__sum"><span class="price__num">22&nbsp;000<span class="price__cur">&nbsp;грн</span></span><span class="price__per">на місяць, 2026–2027 н. р.</span></p>
+    </div>
+    <div class="price__side">
+      <div class="price__lists">
+        <div>
+          <h3 class="price__h">Входить</h3>
+          <ul class="price__list">{included.map((i) => <li>{i}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="price__h">Окремо</h3>
+          <ul class="price__list">
+            <li>триразове харчування</li>
+            <li>стартовий пакет (підручники, форма): 9&nbsp;000–20&nbsp;000&nbsp;грн залежно від паралелі</li>
+          </ul>
+        </div>
+      </div>
+      <p class="price__grant">Стипендії — для тих, хто хоче творити майбутнє разом з нами. <FutureLink>Про стипендії</FutureLink></p>
+    </div>
+
+    <div class="steps-wrap">
+      <ol class="steps" data-rec="G-R009">
+        {steps.map((s, i) => (
+          <li class="step" data-reveal style={`--reveal-delay:${i * 60}ms; --n:${i}`}>
+            <h3 class="step__title">{s.title}</h3>
+            <p class="step__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="steps__foot">
+        <p class="steps__note">До Нулівки приймаємо дітей, яким на 1 вересня виповнилося 5,5 року.</p>
+        <a class="btn btn--quiet" href="#kampusy">Обрати кампус</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .vstup { padding-bottom: var(--space-2xl); }
+  @media (max-width: 59.99rem) { .vstup { padding-bottom: var(--space-xl); } }
+  .vstup__grid { display: grid; gap: var(--space-xl); }
+  .price { display: grid; gap: var(--space-md); align-content: start; }
+  .price__sum { display: grid; gap: var(--space-2xs); }
+  .price__num { font: 700 var(--text-figure)/0.95 var(--font-display); letter-spacing: var(--track-display); white-space: nowrap; }
+  .price__cur { font-size: 0.42em; letter-spacing: 0; }
+  .price__per { font-size: var(--text-lead); font-weight: 600; }
+  .price__lists { display: grid; gap: var(--space-md); }
+  .price__h { font-size: var(--text-body); font-family: var(--font-body); font-weight: 600; letter-spacing: 0; color: var(--color-muted); }
+  .price__list { list-style: none; display: grid; gap: var(--space-3xs); margin-top: var(--space-2xs); }
+  .price__list li { padding-left: var(--space-md); position: relative; }
+  .price__list li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 12px; height: 2px; background: var(--color-brand-green); }
+  .price__side { display: grid; gap: var(--space-md); }
+  .price__grant { color: var(--color-muted); max-width: 52ch; }
+  .price__grant :global(.future-link) { margin-left: var(--space-3xs); }
+
+  /* Steps climb like the hero stairs: each one a step higher than the one before. */
+  .steps-wrap { display: grid; gap: var(--space-md); align-content: start; justify-items: start; }
+  .steps { list-style: none; counter-reset: step; display: grid; gap: var(--space-xs); width: 100%; }
+  .step { counter-increment: step; position: relative; display: grid; gap: var(--space-3xs); margin-left: calc(var(--n) * var(--space-sm)); padding: var(--space-sm) var(--space-md) var(--space-sm) calc(var(--space-md) + 2.2ch); border-top: 4px solid var(--color-accent); background: var(--color-surface); border-radius: 0 0 var(--radius-photo) var(--radius-photo); }
+  .step::before { content: counter(step); position: absolute; left: var(--space-sm); top: var(--space-sm); font: 700 var(--text-h3)/1.2 var(--font-display); color: var(--color-accent-deep); }
+  .step__title { font-size: var(--text-h3); hyphens: manual; }
+  .step__text { color: var(--color-muted); }
+  .steps__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+  .steps__note { font-weight: 600; max-width: 44ch; }
+
+  @media (min-width: 60rem) {
+    .vstup__grid { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--gap-columns); align-items: end; }
+    .price__lists { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+    .steps-wrap { grid-column: 1 / -1; }
+    .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: var(--space-sm); }
+    .step { margin-left: 0; min-height: calc(120px + var(--n) * 48px); grid-template-rows: 1fr auto auto; align-content: end; padding: var(--space-md); }
+    .step::before { position: static; display: block; align-self: start; }
+  }
+</style>

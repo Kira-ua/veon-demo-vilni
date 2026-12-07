@@ -1,0 +1,45 @@
+---
+import FutureLink from "./FutureLink.astro";
+// B-F002, B-F003, B-F009, B-F013 (твердження школи), олімпіади — блок «Що нас відрізняє?» головної.
+const proofs = [
+  "Вчителі щороку входять у топ Global Teacher Prize Ukraine та Освітньої премії Львова",
+  "Вчитель школи переміг у Global Teacher Prize Ukraine 2023 у номінації «найкращий молодий вчитель»",
+  "Троє вчителів перемогли в конкурсі «Успішний педагог 2023»",
+  "Учні щороку здобувають призові місця на обласних олімпіадах з природничих наук, української та іноземних мов",
+  "Після 9 класу 20% учнів складають незалежний Кембриджський іспит на B2 (за даними школи)",
+];
+---
+<section id="komanda" class="section well komanda" data-rec="R-U06,R-V01" aria-labelledby="komanda-h">
+  <div class="container komanda__grid">
+    <div class="komanda__lead">
+      <h2 id="komanda-h">Вчителі, якими пишаємося</h2>
+      <p class="figure"><span class="figure__num">10</span><span class="figure__label">кандидатів наук працюють у школі</span></p>
+      <p class="director">Стратегічна директорка Ольга Гис — кандидатка фізико-математичних наук, психологиня, вчителька вищої категорії.</p>
+    </div>
+    <div class="komanda__list">
+      <ul class="proofs">
+        {proofs.map((p) => <li>{p}</li>)}
+      </ul>
+      <FutureLink class="komanda__more">Уся команда</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .komanda__grid { display: grid; gap: var(--space-lg); }
+  .komanda__lead { display: grid; gap: var(--space-md); align-content: start; }
+  .figure { display: grid; gap: var(--space-2xs); }
+  .figure__num { font: 700 var(--text-figure)/0.9 var(--font-display); letter-spacing: var(--track-display); color: var(--color-text); }
+  .figure__label { font-size: var(--text-lead); font-weight: 600; }
+  .director { max-width: 44ch; color: var(--color-muted); }
+  .proofs { list-style: none; display: grid; border-top: 1px solid var(--color-rule); }
+  .proofs li { padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); font-size: var(--text-lead); line-height: 1.45; max-width: 52ch; }
+  .komanda__more { margin-top: var(--space-md); min-height: 44px; }
+
+  @media (min-width: 60rem) {
+    .komanda__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap-columns); align-items: start; }
+    .figure { grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: var(--space-md); }
+    .figure__label { padding-bottom: var(--space-2xs); max-width: 12ch; }
+    .proofs li { padding-block: var(--space-md); }
+  }
+</style>

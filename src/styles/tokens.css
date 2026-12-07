@@ -1,0 +1,87 @@
+/* Hallmark · shape: stairs-led single page · genre: modern-minimal · theme: custom · job: join · idea: "Діти ростуть на очах: п'ять фото рівнів сходинками зросту ведуть від 3 років до дзвінка у свій кампус" · vibe: "теплий, ясний, зелений, дорослішає разом з дитиною"
+ * paper: #F5F7F2 · accent: #F26522 · display: Fixel Display · body: Fixel Text · hero: сходинки з п'яти фото рівнів, заголовок у порожньому трикутнику над низькими сходинками · nav: logo + 7 якорів + Долучитися, sticky, scroll-spy · footer: forest band, 2 rows, phones first · imagery: client photos · signature: сходинки зросту, по яких можна натиснути
+ * axes: light/grotesk-sans/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery, tall steps 4–5 are crops of horizontal client photos (originals requested for FULL) */
+/* Hallmark · waive 44c · hero is the concept's «сходинки» composition: five step photos across all five columns with the head in the empty triangle above the low steps, so the visual is a row, not a block beside the text · approved concept (design/concept.md «Первый экран 1440»), custom hero */
+/* Hallmark · answer 59 · 9 content sections are the approved concept order (ux/demo-home.md §5, veon-concept sections); each holds a client fact set, none invented */
+/* Hallmark · answer F4 · .btn--light is the one action on the forest band (concept «Кнопки»: на лесном — светлая); the page keeps one orange filled primary */
+/* Hallmark · answer 42 · footer is the concept's forest band in 2 rows, phones first; the phone row is contacts, not link columns */
+/* Client design tokens — only from design/concept.md (veon-concept colors, fonts). */
+
+@font-face { font-family: "Fixel Display"; src: url("/fonts/FixelDisplay-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fixel Text"; src: url("/fonts/FixelText-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+/* Metric-adjusted local fallback so the swap does not shift the layout much. */
+@font-face { font-family: "Fixel Fallback"; src: local("Arial"), local("Helvetica"), local("Roboto"); size-adjust: 104%; ascent-override: 92%; descent-override: 24%; line-gap-override: 0%; }
+
+:root {
+  /* Colour (concept.md, «Палитра») */
+  --color-bg: #F5F7F2;
+  --color-surface: #E8EEE5;
+  --color-text: #16251C;
+  --color-muted: #4A5A50;
+  --color-rule: #C9D3C6;
+  --color-accent: #F26522;
+  --color-accent-ink: #16251C;
+  --color-accent-deep: #B5440C;
+  --color-brand-green: #4F946B;
+  --color-field: #1B4030;
+  --color-field-ink: #EEF3EC;
+  --color-field-muted: #B4C5B9;
+  --color-focus: var(--color-accent-deep);
+  --color-accent-hover: color-mix(in oklab, var(--color-accent) 84%, var(--color-bg));
+  --color-field-ink-hover: color-mix(in oklab, var(--color-field-ink) 88%, var(--color-field));
+  --shadow-menu: 0 1px 2px color-mix(in oklab, var(--color-text) 8%, transparent);
+
+  /* Type (Fixel Display 700, Fixel Text 400/600) */
+  --font-display: "Fixel Display", "Fixel Fallback", system-ui, sans-serif;
+  --font-body: "Fixel Text", "Fixel Fallback", system-ui, sans-serif;
+  --text-figure: clamp(4rem, 2.6rem + 5.33vw, 7.5rem);   /* 64 → 120 */
+  --text-h1: clamp(2.125rem, 1.43rem + 2.86vw, 4rem);     /* 34 → 64 */
+  --text-h2: clamp(1.875rem, 1.457rem + 1.71vw, 3rem);    /* 30 → 48 */
+  --text-h3: clamp(1.3125rem, 1.196rem + 0.48vw, 1.625rem); /* 21 → 26 */
+  --text-lead: clamp(1.125rem, 1.079rem + 0.19vw, 1.25rem); /* 18 → 20 */
+  --text-body: clamp(1rem, 0.977rem + 0.1vw, 1.0625rem);  /* 16 → 17 */
+  --text-small: clamp(0.875rem, 0.852rem + 0.1vw, 0.9375rem); /* 14 → 15 */
+  --lh-display: 1.04;
+  --lh-h2: 1.1;
+  --lh-body: 1.55;
+  --track-display: -0.02em;
+
+  /* Space (4/8 scale) */
+  --space-3xs: 4px;
+  --space-2xs: 8px;
+  --space-xs: 12px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 40px;
+  --space-xl: 64px;
+  --space-2xl: 96px;
+  --space-3xl: 144px;
+  --section-gap: clamp(72px, 4rem + 4.6vw, 128px);
+  --section-gap-l: clamp(80px, 4.5rem + 5.4vw, 144px);
+  --section-gap-band: clamp(64px, 3.5rem + 3.4vw, 96px);
+  --space: clamp(20px, 5vw, 80px);
+  --gap-columns: 24px;
+  --container: 1360px;
+
+  /* Shape */
+  --radius: 8px;
+  --radius-photo: 4px;
+  --header-h: 60px;
+  --btn-h: 52px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.6, 0, .3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur: 420ms;
+  --dur-long: 700ms;
+
+  /* Layers */
+  --z-sticky: 300;
+  --z-menu: 400;
+  --z-tooltip: 600;
+}
+@media (min-width: 72rem) { :root { --header-h: 72px; } }

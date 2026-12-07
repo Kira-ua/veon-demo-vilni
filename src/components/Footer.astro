@@ -1,0 +1,71 @@
+---
+import { Picture } from "astro:assets";
+import logo from "../assets/logo-vilni.png";
+import FutureLink from "./FutureLink.astro";
+import { nav, campuses, online, socials } from "../data/school";
+const future = ["Новини", "Календар небайдужих", "Про нас", "Прозорість", "Часті запитання", "Центр навчання", "Вакансії", "Політика конфіденційності"];
+---
+<footer class="ftr on-field" data-rec="R-U07">
+  <div class="container">
+    <div class="ftr__row ftr__row--main">
+      <a class="ftr__logo" href="#top" aria-label="Школа вільних та небайдужих — на початок сторінки">
+        <Picture src={logo} formats={["webp"]} widths={[96, 192]} sizes="96px" alt="Логотип Школи вільних та небайдужих" loading="lazy" />
+      </a>
+      <ul class="ftr__phones" role="list" aria-label="Телефони">
+        {campuses.map((c) => <li><span class="ftr__where">{c.street}</span><a href={`tel:${c.tel}`}>{c.phone}</a></li>)}
+        <li><span class="ftr__where">Онлайн-школа</span><a href={`tel:${online.tel}`}>{online.phone}</a></li>
+      </ul>
+      <nav class="ftr__nav" aria-label="Розділи головної (футер)">
+        <ul role="list">{nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+      </nav>
+    </div>
+    <div class="ftr__row ftr__row--meta">
+      <ul class="ftr__future" role="list" aria-label="Інші розділи">
+        {future.map((f) => <li><FutureLink>{f}</FutureLink></li>)}
+      </ul>
+      <ul class="ftr__social" role="list" aria-label="Соцмережі" data-rec="S-R013">
+        {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+        <li><FutureLink>EN</FutureLink></li>
+      </ul>
+      <p class="ftr__copy">© 2026 Школа вільних та небайдужих, Львів</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--color-field); color: var(--color-field-ink); padding-block: var(--space-xl) var(--space-lg); }
+  .ftr a { color: var(--color-field-ink); text-decoration: none; }
+  .ftr__row { display: grid; gap: var(--space-lg); }
+  .ftr__row--meta { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: 1px solid color-mix(in oklab, var(--color-field-ink) 25%, var(--color-field)); gap: var(--space-md); font-size: var(--text-small); }
+  .ftr__logo { justify-self: start; border-radius: var(--radius-photo); }
+  .ftr__logo :global(img) { width: 96px; height: auto; }
+  .ftr__phones { list-style: none; display: grid; gap: var(--space-xs); }
+  .ftr__phones li { display: grid; }
+  .ftr__where { color: var(--color-field-muted); font-size: var(--text-small); }
+  .ftr__phones a { display: inline-flex; align-items: center; min-height: 44px; font: 700 var(--text-h3)/1 var(--font-display); white-space: nowrap; justify-self: start; }
+  .ftr__nav ul { list-style: none; display: grid; gap: 0; }
+  .ftr__nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .ftr__future { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); }
+  .ftr__future :global(.future-link) { min-height: 44px; }
+  .ftr__social { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .ftr__social a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-accent); }
+  .ftr__copy { color: var(--color-field-muted); }
+  @media (hover: hover) {
+    .ftr__nav a:hover, .ftr__phones a:hover { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.25em; }
+    .ftr__social a:hover { text-decoration-thickness: 2px; }
+  }
+
+  @media (min-width: 40rem) {
+    .ftr__phones { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  }
+  @media (min-width: 60rem) {
+    .ftr__row--main { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-xl); align-items: start; }
+    .ftr__phones { grid-template-columns: repeat(2, max-content); column-gap: var(--space-lg); }
+    .ftr__nav ul { grid-template-columns: repeat(2, max-content); column-gap: var(--space-lg); }
+    .ftr__row--meta { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+    .ftr__copy { grid-column: 1 / -1; }
+  }
+  @media (min-width: 90rem) {
+    .ftr__phones { grid-template-columns: repeat(4, max-content); }
+  }
+</style>

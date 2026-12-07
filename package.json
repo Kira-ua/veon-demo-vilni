@@ -1,0 +1,20 @@
+{
+  "name": "veon-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "typecheck": "astro sync && tsc --noEmit -p .",
+    "test": "node tests/e2e.mjs",
+    "postbuild": "node scripts/veon-event.mjs demo_build"
+  },
+  "engines": {
+    "node": ">=18.20.8"
+  },
+  "devDependencies": {
+    "astro": "5.14.1"
+  }
+}

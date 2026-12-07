@@ -1,0 +1,51 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import photo from "../assets/online.jpg";
+import { online } from "../data/school";
+// B-F006, L-F001, company.contacts.phones[3]. Ціни онлайн-школи не показуємо до підтвердження (R-U05).
+const facts = [
+  { big: "0–10", text: "класи, «живі» уроки" },
+  { big: "до 10", text: "учнів у класі" },
+  { big: "до 23", text: "живих уроків на тиждень" },
+];
+---
+<section id="online" class="band online on-field" data-rec="R-U03" aria-labelledby="online-h">
+  <div class="container online__grid">
+    <div class="online__text">
+      <h2 id="online-h">Онлайн-школа з будь-якої точки світу</h2>
+      <p class="lead online__lead">Навчайтеся з нашими вчителями онлайн і отримайте свідоцтво про освіту державного зразка.</p>
+      <ul class="online__facts" role="list">
+        {facts.map((f) => <li><span class="online__big">{f.big}</span><span>{f.text}</span></li>)}
+      </ul>
+      <div class="online__act">
+        <a class="btn btn--light" href={`tel:${online.tel}`} aria-label={`Подзвонити в онлайн-школу: ${online.phone}`}>Онлайн-школа: {online.phone}</a>
+        <FutureLink class="online__more">Про онлайн-школу</FutureLink>
+      </div>
+    </div>
+    <figure class="online__photo photo">
+      <Picture src={photo} formats={["webp"]} widths={[480, 640, 800, 1000]} sizes="(min-width: 60rem) 40vw, 100vw" alt="Учениця вітається на онлайн-уроці" loading="lazy" data-rec="R-P02" style="object-position: 50% 45%" />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .online { color: var(--color-field-ink); }
+  .online__grid { display: grid; gap: var(--space-lg); }
+  .online__text { display: grid; gap: var(--space-md); align-content: start; }
+  .online__lead { color: var(--color-field-muted); }
+  .online__facts { list-style: none; display: grid; gap: var(--space-sm); margin-top: var(--space-2xs); }
+  .online__facts li { display: grid; gap: var(--space-3xs); padding-top: var(--space-sm); border-top: 1px solid color-mix(in oklab, var(--color-field-ink) 25%, var(--color-field)); }
+  .online__big { font: 700 var(--text-h2)/1 var(--font-display); letter-spacing: var(--track-display); }
+  .online__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-xs); }
+  .online__more { min-height: 44px; }
+  .online__photo { aspect-ratio: 4 / 3; }
+
+  @media (min-width: 40rem) {
+    .online__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+  }
+  @media (min-width: 60rem) {
+    .online__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-xl); align-items: center; }
+    .online__photo { aspect-ratio: 4 / 5; }
+  }
+</style>

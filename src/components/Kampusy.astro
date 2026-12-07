@@ -1,0 +1,90 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { campuses, online, levelName } from "../data/school";
+---
+<section id="kampusy" class="section kampusy" data-rec="R-U03,G-R003,M-R001,R-V02" aria-labelledby="kampusy-h">
+  <div class="container">
+    <div class="head">
+      <h2 id="kampusy-h">Три кампуси у Львові</h2>
+      <p class="lead muted">Зателефонуйте в кампус, де навчається рівень вашої дитини.</p>
+    </div>
+
+    <ul class="sheet" role="list">
+      {campuses.map((c) => (
+        <li class="addr">
+          <h3 class="addr__street">{c.street}</h3>
+          <p class="addr__levels">{c.levels.map(levelName).join(", ")}</p>
+          <p class="addr__line">{c.address}</p>
+          <a class="addr__tel" href={`tel:${c.tel}`}><span class="visually-hidden">Подзвонити: </span>{c.phone}</a>
+          <div class="addr__links">
+            <a class="tlink" href={`mailto:${c.email}`}>{c.email}</a>
+            <a class="tlink" href={c.map} target="_blank" rel="noopener noreferrer">Відкрити на карті<span class="visually-hidden"> (нова вкладка)</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="online-row">
+      <p class="online-row__name">Онлайн-школа, 0–10 класів</p>
+      <a class="online-row__tel" href={`tel:${online.tel}`}><span class="visually-hidden">Подзвонити в онлайн-школу: </span>{online.phone}</a>
+    </div>
+
+    <div class="apply" aria-labelledby="apply-h">
+      <div class="apply__head">
+        <h3 id="apply-h">Заявка на вступ</h3>
+        <p class="muted">Поки що найшвидше — дзвінок у кампус або лист на <a class="tlink" href="mailto:welcome@vilni.school">welcome@vilni.school</a>.</p>
+      </div>
+      <div class="apply__fields">
+        <div class="field">
+          <label for="ap-name">Ім'я батьків</label>
+          <input id="ap-name" name="name" type="text" autocomplete="name" disabled />
+        </div>
+        <div class="field">
+          <label for="ap-tel">Телефон</label>
+          <input id="ap-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" disabled />
+        </div>
+        <div class="field">
+          <label for="ap-level">Рівень дитини</label>
+          <select id="ap-level" name="level" disabled>
+            <option>Оберіть рівень</option>
+          </select>
+        </div>
+        <FutureLink class="btn btn--quiet apply__send" note="Онлайн-заявка з'явиться в повній версії сайту">Надіслати заявку</FutureLink>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sheet { list-style: none; display: grid; border-top: 1px solid var(--color-rule); }
+  .addr { display: grid; gap: var(--space-2xs); align-content: start; padding-block: var(--space-lg); border-bottom: 1px solid var(--color-rule); }
+  .addr__street { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); line-height: var(--lh-h2); }
+  .addr__levels { font-weight: 600; }
+  .addr__line { color: var(--color-muted); }
+  .addr__tel { display: flex; align-items: center; justify-content: center; min-height: var(--btn-h); margin-top: var(--space-xs); padding-inline: var(--space-md); border-radius: var(--radius); border: 1px solid var(--color-text); background: transparent; color: var(--color-text); font: 700 var(--text-h3)/1 var(--font-display); text-decoration: none; white-space: nowrap; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+  .addr__tel:active { transform: translateY(1px); }
+  @media (hover: hover) { .addr__tel:hover { background: var(--color-surface); border-color: var(--color-accent-deep); } }
+  .addr__links { display: flex; flex-wrap: wrap; column-gap: var(--space-md); }
+  .addr__links .tlink { font-weight: 400; overflow-wrap: anywhere; }
+
+  .online-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2xs) var(--space-md); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); }
+  .online-row__name { font-weight: 600; font-size: var(--text-lead); }
+  .online-row__tel { display: inline-flex; align-items: center; min-height: 44px; font: 700 var(--text-h3)/1 var(--font-display); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--color-accent); white-space: nowrap; }
+
+  .apply { display: grid; gap: var(--space-md); margin-top: var(--space-xl); padding: var(--space-lg) var(--space-md); background: var(--color-surface); border-radius: var(--radius); }
+  .apply__head { display: grid; gap: var(--space-2xs); }
+  .apply__fields { display: grid; gap: var(--space-sm); align-items: end; }
+  .field { display: grid; gap: var(--space-3xs); min-width: 0; }
+  .field label { font-size: var(--text-small); font-weight: 600; color: var(--color-muted); }
+  .field input, .field select { width: 100%; min-height: var(--btn-h); padding: 0 var(--space-sm); border: 1px solid var(--color-muted); border-radius: var(--radius); background: color-mix(in oklab, var(--color-surface) 55%, var(--color-rule)); border-color: var(--color-muted); color: var(--color-muted); font: inherit; font-size: 1rem; opacity: 1; cursor: not-allowed; }
+  .apply__send { justify-content: center; min-height: var(--btn-h); color: var(--color-muted); text-decoration: none; border-style: dashed; }
+  .apply__send :global(.future-link__note) { left: auto; right: 0; }
+
+  @media (min-width: 60rem) {
+    .sheet { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap-columns); }
+    .addr { grid-row: span 5; grid-template-rows: subgrid; padding-block: var(--space-lg); }
+    .addr__tel { justify-self: start; }
+    .apply { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: var(--gap-columns); padding: var(--space-lg); }
+    .apply__fields { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-sm); }
+  }
+</style>

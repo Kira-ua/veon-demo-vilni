@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Rivni from "../components/Rivni.astro";
+import Den from "../components/Den.astro";
+import Pidkhid from "../components/Pidkhid.astro";
+import Komanda from "../components/Komanda.astro";
+import Pozaurochne from "../components/Pozaurochne.astro";
+import Online from "../components/Online.astro";
+import Vstup from "../components/Vstup.astro";
+import Kampusy from "../components/Kampusy.astro";
+import Footer from "../components/Footer.astro";
+import { getImage } from "astro:assets";
+import og from "../assets/og.jpg";
+import { campuses, online, socials, levelName } from "../data/school";
+
+// concept.md «SEO главной»
+const title = "Приватна школа повного дня у Львові — Школа вільних та небайдужих";
+const description = "Садочок, Нулівка, початкова, середня і старша школа та онлайн-школа 0–10 класів. День 8:00–19:00, три кампуси у Львові, пробні 1–2 тижні.";
+const ogImg = await getImage({ src: og, format: "jpg", width: 1200 });
+
+// R-S04: School with three campuses (client.json contacts). No url/logo on the client's domain in the demo, no ratings.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: "Школа вільних та небайдужих",
+  description,
+  email: "welcome@vilni.school",
+  telephone: campuses[0].tel,
+  address: { "@type": "PostalAddress", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: socials.map((s) => s.url),
+  department: [
+    ...campuses.map((c) => ({
+      "@type": "School",
+      name: `Школа вільних та небайдужих — кампус ${c.street}`,
+      telephone: c.tel,
+      email: c.email,
+      address: { "@type": "PostalAddress", streetAddress: `вул. ${c.street}`, addressLocality: "Львів", addressCountry: "UA" },
+      description: c.levels.map(levelName).join(", "),
+    })),
+    { "@type": "School", name: "Школа вільних та небайдужих — онлайн-школа", telephone: online.tel, description: "Онлайн-школа, 0–10 класи, живі уроки" },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} ogImage={ogImg.src}>
+  <script slot="head" type="application/ld+json" data-rec="R-S04,S-R013" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Rivni />
+  <Den />
+  <Pidkhid />
+  <Komanda />
+  <Pozaurochne />
+  <Online />
+  <Vstup />
+  <Kampusy />
+  <Footer slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/page.ts";
+</script>

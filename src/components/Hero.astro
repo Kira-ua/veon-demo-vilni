@@ -1,0 +1,122 @@
+---
+import { Picture } from "astro:assets";
+import s1 from "../assets/step1-sadochok.jpg";
+import s2 from "../assets/step2-nulivka.jpg";
+import s3 from "../assets/step3-pochatkova.jpg";
+import s4 from "../assets/step4-serednia.jpg";
+import s5 from "../assets/step5-starsha.jpg";
+
+// Order = children grow up left to right (concept.md, «Первый экран 1440»). Ages only where client.json states them.
+// `need` — rendered width a cover-cropped photo needs at 1440 / 390, so srcset picks a sharp file.
+const steps = [
+  { id: "sadochok", name: "Садочок", age: "від 3 років", img: s1, pos: "50% 50%", alt: "Діти садочка в класі показують сердечка руками", need: [400, 160] },
+  { id: "nulivka", name: "Нулівка", age: "5,5 року", img: s2, pos: "38% 50%", alt: "Усміхнена дівчинка-нулівчанка за партою", need: [490, 190] },
+  { id: "pochatkova", name: "Початкова школа", img: s3, pos: "42% 50%", alt: "Учень початкової школи з підручником за партою", need: [460, 170] },
+  { id: "serednia", name: "Середня школа", img: s4, pos: "46% 50%", alt: "Учень середньої школи в коридорі школи", need: [640, 210] },
+  { id: "starsha", name: "Старша школа", img: s5, pos: "45% 50%", alt: "Старшокласники біля банера «Вільних та небайдужих»", need: [960, 290] },
+];
+---
+<section id="hero" class="hero" data-rec="R-U01,G-R003,M-R001,R-V02">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 data-rec="R-S01,R-S03">Приватна школа повного дня у&nbsp;Львові — від садочка до старшої школи</h1>
+      <ul class="hero__facts" aria-label="Коротко про школу">
+        <li>Повний день 8:00–19:00</li>
+        <li>3 кампуси у Львові</li>
+        <li>Онлайн-школа 0–10 класів</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--primary hero__cta" href="#kampusy" data-rec="G-R003,M-R001,R-V02">Долучитися</a>
+        <a class="tlink" href="#vstup">Вступ і вартість</a>
+      </div>
+    </div>
+    <ol class="stairs" role="list" aria-label="Рівні навчання: оберіть свій">
+      {steps.map((s, i) => (
+        <li class={`stair stair--${i + 1}`} style={`--i:${i}`}>
+          <a class="stair__link" href="#rivni" data-level={s.id} aria-label={`${s.name}${s.age ? `, ${s.age}` : ""}: кампуси й телефони`}>
+            <span class="stair__photo photo">
+              <Picture
+                src={s.img}
+                formats={["webp"]}
+                widths={[160, 240, 320, 480, 640, 960]}
+                sizes={`(min-width: 60rem) ${s.need[0]}px, ${s.need[1] * 2 > 480 ? 480 : s.need[1] * 2}px`}
+                alt={s.alt}
+                loading="eager"
+                fetchpriority={i === 4 ? "high" : "auto"}
+                decoding={i === 4 ? "sync" : "async"}
+                data-rec={i === 4 ? "R-P01,R-P02,G-R005" : "R-P02"}
+                style={`object-position:${s.pos}`}
+              />
+            </span>
+            <span class="stair__cap" aria-hidden="true"><span class="stair__name">{s.name}</span>{s.age && <span class="stair__age">{s.age}</span>}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-md) var(--space-lg); }
+  .hero__grid { display: grid; gap: var(--space-md); }
+  .hero__text { display: grid; gap: var(--space-sm); align-content: start; }
+  h1 { max-width: 20ch; text-wrap: balance; }
+  .hero__facts { list-style: none; display: grid; gap: var(--space-3xs); font-size: var(--text-lead); line-height: 1.35; }
+  .hero__actions { display: grid; gap: var(--space-3xs); margin-top: var(--space-2xs); }
+  .hero__cta { width: 100%; }
+  .hero__actions .tlink { justify-self: start; }
+
+  .stairs { list-style: none; display: flex; align-items: flex-end; gap: var(--space-2xs); }
+  .stair { flex: 1 1 0; min-width: 0; max-width: 96px; }
+  .stair__link { display: grid; gap: var(--space-2xs); text-decoration: none; border-radius: var(--radius-photo); }
+  .stair__photo { display: block; height: var(--h); transition: transform var(--dur-micro) var(--ease-out); }
+  .stair--1 { --h: 72px; } .stair--2 { --h: 100px; } .stair--3 { --h: 128px; } .stair--4 { --h: 156px; } .stair--5 { --h: 184px; }
+  .stair__cap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .stair__name { font-weight: 600; }
+  .stair__age { color: var(--color-muted); }
+  .stair__link:active .stair__photo { transform: translateY(1px); }
+  @media (hover: hover) {
+    .stair__link:hover .stair__photo { transform: translateY(-4px); }
+    .stair__link:hover .stair__name { color: var(--color-accent-deep); }
+  }
+
+  /* Entrance: the steps rise in order (concept «Подъём ступеней»). H1 is never animated. */
+  @keyframes rise { from { opacity: 0; transform: translateY(var(--rise, 12px)); } to { opacity: 1; transform: none; } }
+  :global(.js) .stair { animation: rise 420ms var(--ease-out) both; animation-delay: calc(var(--i) * 50ms); }
+
+  @media (min-width: 40rem) {
+    .hero { padding-block: var(--space-lg); }
+    .hero__actions { display: flex; align-items: center; gap: var(--space-md); }
+    .hero__cta { width: auto; padding-inline: var(--space-lg); }
+    /* Vertical hairlines between facts; the one that lands at a line start is clipped away. */
+    .hero__facts { display: flex; flex-wrap: wrap; gap: var(--space-2xs) 0; margin-inline-start: calc(-1 * var(--space-sm) - 1px); clip-path: inset(0 0 0 calc(var(--space-sm) + 1px)); }
+    .hero__facts li { padding-inline: var(--space-sm); border-left: 1px solid var(--color-rule); }
+    .stair { max-width: none; }
+    .stair--1 { --h: 120px; } .stair--2 { --h: 165px; } .stair--3 { --h: 215px; } .stair--4 { --h: 290px; } .stair--5 { --h: 360px; }
+  }
+
+  @media (min-width: 60rem) {
+    .hero { padding-block: var(--space-lg) var(--space-lg); }
+    .hero__grid {
+      --cap: 52px;
+      min-height: clamp(560px, calc(100svh - var(--header-h) - 2 * var(--space-lg)), 840px);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-rows: auto minmax(180px, 1fr);
+      column-gap: var(--space-sm);
+      row-gap: var(--space-md);
+    }
+    .hero__text { grid-column: 1 / 4; grid-row: 1; gap: var(--space-md); }
+    .hero__facts { font-size: var(--text-body); }
+    h1 { max-width: none; }
+    .stairs { display: contents; }
+    /* Each step is a size container: the photo takes a share of its column's height, so the stairs always end at the fold. */
+    .stair { --rise: 24px; container-type: size; display: flex; flex-direction: column; justify-content: flex-end; max-width: none; animation-delay: calc(var(--i) * 70ms); }
+    .stair__photo { height: calc(var(--p) * (100cqh - var(--cap))); }
+    .stair--1 { grid-column: 1; grid-row: 2; --p: 0.54; }
+    .stair--2 { grid-column: 2; grid-row: 2; --p: 0.75; }
+    .stair--3 { grid-column: 3; grid-row: 2; --p: 1; }
+    .stair--4 { grid-column: 4; grid-row: 1 / 3; --p: 0.64; }
+    .stair--5 { grid-column: 5; grid-row: 1 / 3; --p: 1; }
+    .stair__cap { position: static; width: auto; height: calc(var(--cap) - var(--space-2xs)); overflow: visible; clip: auto; white-space: normal; display: grid; align-content: start; font-size: var(--text-small); line-height: 1.35; }
+  }
+</style>

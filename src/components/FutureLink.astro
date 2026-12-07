@@ -1,0 +1,12 @@
+---
+// A future page that is not built in the demo yet (menu item, button, card, footer link).
+// Inactive element with a short note instead of a link: never points to the client's current site.
+interface Props { note?: string; class?: string; [key: string]: unknown; }
+// `...rest` carries the parent's scoped-style attribute, so parents can place and size the link.
+const { note = "Розділ у розробці", class: cls, ...rest } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0" {...rest}>
+  <slot />
+  <span class="future-link__note" aria-hidden="true">{note}</span>
+  <span class="visually-hidden">({note})</span>
+</span>

@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base lang="uk" title="Сторінку не знайдено — Школа вільних та небайдужих" description="Такої сторінки немає. Поверніться на головну, щоб обрати рівень і кампус.">
+  <section class="section nf">
+    <div class="container nf__in">
+      <h1>Такої сторінки немає</h1>
+      <p class="lead muted">Можливо, адресу змінено. На головній — рівні навчання, вартість і телефони трьох кампусів.</p>
+      <a class="btn btn--primary" href="./">На головну</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 70svh; display: grid; align-items: center; }
+  .nf__in { display: grid; gap: var(--space-md); justify-items: start; }
+</style>

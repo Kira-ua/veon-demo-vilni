@@ -1,0 +1,81 @@
+---
+import { Picture } from "astro:assets";
+import { campuses } from "../data/school";
+const kl = campuses[0];
+import FutureLink from "./FutureLink.astro";
+import arifm from "../assets/club-arifm.jpg";
+import china from "../assets/club-china.jpg";
+import florbol from "../assets/club-florbol.jpg";
+
+// Гуртки з головної школи (вік і кампус — з її HTML); напрями — company.business_lines.
+const clubs = [
+  { name: "Ментальна арифметика", age: "7–8 років", campus: "Клепарівська, 39А", img: arifm, alt: "Учень в окулярах на занятті за партою" },
+  { name: "Китайська мова", age: "9–16 років", campus: "Золота, 8", img: china, alt: "Афіша гуртка китайської мови на Золотій, 8" },
+  { name: "Флорбол", age: "5–14 років", campus: "усі три кампуси", img: florbol, alt: "Хлопчик на спортивному майданчику школи" },
+];
+const index = [
+  { name: "Усі гуртки", note: "стрибки у висоту (9–13 років, Клепарівська, 39А), LEGOCRAFT, Robo Sumo, кераміка, дебатний клуб та інші" },
+  { name: "Табори", note: "Adventure camp, Winter Camp, Food camp, «Табір Мрії»" },
+  { name: "Школа мистецтв", note: "музика, театр, дизайн, фотографія, від 4,5 року" },
+  { name: "Школа Гарту", note: "денні табори, «Командотворення від Гарту»" },
+  { name: "Школа пригод та лідерства" },
+  { name: "Школа іноземних мов" },
+  { name: "Школа цифрових технологій" },
+  { name: "Дні народження", note: "тематичні вечірки" },
+  { name: "Репетитори" },
+  { name: "Платформа «Читач»" },
+];
+---
+<section id="pozaurochne" class="section pozaurochne" data-rec="R-U07" aria-labelledby="poza-h">
+  <div class="container">
+    <div class="head">
+      <h2 id="poza-h">Гуртки, табори й школи після уроків</h2>
+      <p class="lead muted">Для учнів школи й для дітей з інших шкіл.</p>
+    </div>
+  </div>
+  <ul class="clubs" role="list" aria-label="Гуртки">
+    {clubs.map((c) => (
+      <li class="club" style={`--ar:${(c.img.width / c.img.height).toFixed(3)}`}>
+        <div class="club__photo photo">
+          <Picture src={c.img} formats={["webp"]} widths={[240, 360, 480, 720]} sizes={`(min-width: 60rem) ${Math.round(310 * c.img.width / c.img.height)}px, ${Math.round(240 * c.img.width / c.img.height)}px`} alt={c.alt} loading="lazy" data-rec="R-P02" />
+        </div>
+        <h3 class="club__name"><FutureLink>{c.name}</FutureLink></h3>
+        <p class="club__meta">{c.age}<br />{c.campus}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="container">
+    <ul class="index" role="list" aria-label="Інші напрями">
+      {index.map((i) => (
+        <li><FutureLink class="index__name">{i.name}</FutureLink>{i.note && <span class="index__note">{i.note}</span>}</li>
+      ))}
+    </ul>
+    <p class="ask">Запитати про гуртки й табори: <a class="ask__tel" href={`tel:${kl.tel}`}>{kl.phone}</a> <span class="muted">(кампус {kl.street})</span></p>
+  </div>
+</section>
+
+<style>
+  .clubs { list-style: none; display: flex; gap: var(--space-sm); overflow-x: auto; scroll-snap-type: x mandatory; padding-inline: var(--space); scroll-padding-inline: var(--space); padding-bottom: var(--space-2xs); overscroll-behavior-x: contain; scrollbar-width: thin; }
+  .club { flex: 0 0 auto; width: calc(240px * var(--ar)); scroll-snap-align: start; display: grid; gap: var(--space-2xs); align-content: start; }
+  .club__photo { aspect-ratio: var(--ar); }
+  .club__name { font-size: var(--text-h3); }
+  .club__name :global(.future-link) { color: var(--color-text); text-decoration-color: var(--color-rule); }
+  .club__meta { color: var(--color-muted); font-size: var(--text-small); }
+
+  .index { list-style: none; display: grid; margin-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
+  .index li { display: grid; gap: var(--space-3xs); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); }
+  .index :global(.index__name) { font-weight: 600; color: var(--color-text); justify-self: start; }
+  .index__note { color: var(--color-muted); font-size: var(--text-small); }
+
+  .ask { margin-top: var(--space-lg); font-size: var(--text-lead); }
+  .ask__tel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; text-decoration-color: var(--color-accent); }
+  @media (hover: hover) { .ask__tel:hover { color: var(--color-accent-deep); } }
+
+  @media (min-width: 60rem) {
+    /* One justified row: the same height, widths follow each photo's own proportions. */
+    .clubs { width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; padding: 0; overflow: visible; gap: var(--gap-columns); }
+    .club { flex: var(--ar) 1 0; width: auto; min-width: 0; }
+    .index { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); border-top: 0; }
+    .index li:nth-child(-n + 2) { border-top: 1px solid var(--color-rule); }
+  }
+</style>

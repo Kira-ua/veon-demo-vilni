@@ -1,0 +1,87 @@
+---
+import { Picture } from "astro:assets";
+import logo from "../assets/logo-vilni.png";
+import FutureLink from "./FutureLink.astro";
+import { nav, campuses, online, socials } from "../data/school";
+---
+<header class="hdr" data-hdr data-rec="R-U07,G-R003,M-R001,R-V02">
+  <div class="container hdr__bar">
+    <a class="hdr__logo" href="#top" aria-label="Школа вільних та небайдужих — на початок сторінки">
+      <Picture src={logo} formats={["webp"]} widths={[64, 128, 192]} sizes="64px" alt="Логотип Школи вільних та небайдужих" class="hdr__logo-img" loading="eager" />
+    </a>
+    <nav class="hdr__nav" aria-label="Розділи головної">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-spy={n.href.slice(1)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__end">
+      <FutureLink class="hdr__lang">EN</FutureLink>
+      <a class="btn btn--primary hdr__cta" href="#kampusy">Долучитися</a>
+      <details class="menu" data-menu>
+        <summary class="menu__btn" aria-label="Меню">
+          <span class="menu__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__links">
+              {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <ul class="menu__phones" aria-label="Телефони" data-rec="G-R003,M-R001,R-V02">
+            {campuses.map((c) => <li><a href={`tel:${c.tel}`}><span>{c.street}</span><span>{c.phone}</span></a></li>)}
+            <li><a href={`tel:${online.tel}`}><span>Онлайн-школа</span><span>{online.phone}</span></a></li>
+          </ul>
+          <ul class="menu__social" aria-label="Соцмережі" data-rec="S-R013">
+            {socials.map((s) => <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}<span class="visually-hidden"> (нова вкладка)</span></a></li>)}
+          </ul>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr { position: sticky; top: 0; z-index: var(--z-sticky); background: var(--color-bg); border-bottom: 1px solid transparent; transition: border-color var(--dur-short) var(--ease-out); }
+  .hdr.is-scrolled { border-bottom-color: var(--color-rule); }
+  .hdr__bar { height: var(--header-h); display: flex; align-items: center; gap: var(--space-md); }
+  .hdr__logo { display: block; flex-shrink: 0; border-radius: var(--radius-photo); }
+  .hdr__logo :global(img) { width: 50px; height: auto; }
+  .hdr__nav { display: none; margin-inline: auto; }
+  .hdr__nav ul { display: flex; gap: var(--space-md); list-style: none; }
+  .hdr__nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-small); font-weight: 400; text-decoration: none; white-space: nowrap; color: var(--color-text); }
+  .hdr__nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 2px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-short) var(--ease-out); }
+  .hdr__nav a[aria-current="true"]::after { transform: scaleX(1); }
+  @media (hover: hover) { .hdr__nav a:hover::after { transform: scaleX(1); } }
+  .hdr__end { display: flex; align-items: center; gap: var(--space-sm); margin-left: auto; }
+  .hdr__lang { display: none; font-size: var(--text-small); min-height: 44px; }
+  .hdr__lang :global(.future-link__note) { left: auto; right: 0; bottom: auto; top: calc(100% + var(--space-3xs)); }
+  .hdr__cta { min-height: 44px; padding-inline: var(--space-sm); font-size: var(--text-small); }
+
+  .menu { position: static; }
+  .menu__btn { list-style: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius); cursor: pointer; }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu__bars { display: grid; gap: var(--space-3xs); width: 22px; }
+  .menu__bars span { display: block; height: 2px; background: var(--color-text); border-radius: 1px; transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-micro) var(--ease-out); }
+  .menu[open] .menu__bars span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .menu[open] .menu__bars span:nth-child(2) { opacity: 0; }
+  .menu[open] .menu__bars span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  .menu__panel { position: fixed; overscroll-behavior: contain; inset: var(--header-h) 0 0 0; z-index: var(--z-menu); background: var(--color-bg); box-shadow: var(--shadow-menu); padding: var(--space-md) var(--space) var(--space-lg); overflow-y: auto; display: grid; align-content: start; gap: var(--space-md); }
+  .menu__links { list-style: none; display: grid; }
+  .menu__links a { display: flex; align-items: center; min-height: 48px; font: 700 clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem)/1.1 var(--font-display); letter-spacing: var(--track-display); text-decoration: none; }
+  .menu__phones { list-style: none; display: grid; border-top: 1px solid var(--color-rule); padding-top: var(--space-xs); }
+  .menu__phones a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); min-height: 48px; text-decoration: none; font-size: var(--text-body); }
+  .menu__phones a span:last-child { font-weight: 600; white-space: nowrap; }
+  .menu__social { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-md); }
+  .menu__social a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.25em; text-decoration-color: var(--color-accent-deep); }
+  @media (hover: hover) { .menu__links a:hover, .menu__phones a:hover { color: var(--color-accent-deep); } }
+
+  @media (min-width: 40rem) { .hdr__lang { display: inline-flex; } }
+  @media (min-width: 72rem) {
+    .hdr__logo :global(img) { width: 60px; }
+    .hdr__nav { display: block; }
+    .menu { display: none; }
+    .hdr__cta { min-height: 44px; padding-inline: var(--space-md); }
+  }
+  @media (min-width: 80rem) { .hdr__nav ul { gap: var(--space-md); } }
+  @media (max-height: 30rem) and (max-width: 72rem) { .menu__links a { min-height: 44px; } }
+</style>

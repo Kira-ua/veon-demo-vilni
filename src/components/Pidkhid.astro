@@ -1,0 +1,52 @@
+---
+import { Picture } from "astro:assets";
+import photo from "../assets/pidkhid.jpg";
+// Тези з блоку «Що нас відрізняє?» головної школи; B-F004, B-F005, B-F012.
+const points = [
+  { title: "Ментор з 5 класу", text: "Кожен клас має свого ментора, який щодня працює з учнями. З 9 класу — персональне наставництво." },
+  { title: "«Фестики» і стипендії", text: "Учні заробляють шкільну валюту за досягнення, а в середній школі є грошові стипендії за високі результати й перемоги." },
+  { title: "Школа щастя", text: "Вчимо розуміти власні емоції, будувати стосунки й дбати про своє самопочуття." },
+  { title: "Класи 0–7 до 20 дітей", text: "Навчання за програмою Нової української школи." },
+];
+---
+<section id="pidkhid" class="section pidkhid" data-rec="R-U06,R-V01" aria-labelledby="pidkhid-h">
+  <div class="pidkhid__grid">
+    <figure class="pidkhid__photo photo">
+      <Picture src={photo} formats={["webp"]} widths={[480, 640, 800, 1200]} sizes="(min-width: 60rem) 45vw, 100vw" alt="Учні школи роблять спільне селфі" loading="lazy" data-rec="R-P02" style="object-position: 50% 40%" />
+    </figure>
+    <div class="pidkhid__text">
+      <h2 id="pidkhid-h">Виховуємо вільну, щасливу, гідну, відкриту та небайдужу людину</h2>
+      <p class="lead muted">Вчимо(ся) любити Україну, поважати інших, мислити вільно і не боятися проявляти себе.</p>
+      <dl class="points">
+        {points.map((p) => (
+          <div class="point">
+            <dt>{p.title}</dt>
+            <dd>{p.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pidkhid { container-type: inline-size; }
+  .pidkhid__grid { display: grid; gap: var(--space-lg); width: min(100% - 2 * var(--space), var(--container)); margin-inline: auto; }
+  .pidkhid__photo { aspect-ratio: 4 / 5; margin-inline: calc(-1 * var(--space)); border-radius: 0; }
+  .pidkhid__text { display: grid; gap: var(--space-md); align-content: start; }
+  h2 { max-width: 20ch; }
+  .points { display: grid; gap: var(--space-md); margin: var(--space-sm) 0 0; }
+  .point { display: grid; gap: var(--space-3xs); padding-top: var(--space-sm); border-top: 1px solid var(--color-rule); }
+  .point dt { font: 700 var(--text-h3)/1.2 var(--font-display); letter-spacing: -0.01em; }
+  .point dd { margin: 0; max-width: 46ch; }
+
+  @media (min-width: 40rem) {
+    .pidkhid__photo { aspect-ratio: 4 / 3; margin-inline: 0; border-radius: var(--radius-photo); }
+    .points { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); }
+  }
+  @media (min-width: 60rem) {
+    /* Photo bleeds to the left edge of the screen; text keeps the container's right edge (cqw, never vw). */
+    .pidkhid__grid { width: auto; margin: 0; grid-template-columns: minmax(0, 1fr) calc(min(100cqw - 2 * var(--space), var(--container)) * 7 / 12); column-gap: var(--space-xl); padding-right: calc((100cqw - min(100cqw - 2 * var(--space), var(--container))) / 2); align-items: center; }
+    .pidkhid__photo { aspect-ratio: auto; height: 100%; min-height: 640px; border-radius: 0 var(--radius-photo) var(--radius-photo) 0; }
+  }
+</style>
